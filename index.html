@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8B1E3F">
+  <meta name="description" content="Find thoughtful kosher-friendly vacation rentals with ShalomStay.">
+  <title>ShalomStay — Kosher Vacation Rentals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { wine: '#8B1E3F', 'wine-dark': '#6F1631', ink: '#222222', mist: '#F7F7F7' },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-white text-ink antialiased">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="ShalomStay home" data-action="home">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" role="img" aria-hidden="true"><path d="M4 18.5 20 5l16 13.5v16H4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 34V22h10v12M11 18h.1M29 18h.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span id="brand-name">ShalomStay</span>
+      </a>
+      <nav class="header-actions" aria-label="Main navigation">
+        <button class="hosting-link" id="mode-toggle" data-action="toggle-mode">Switch to Hosting</button>
+        <button class="my-bookings-button" id="my-bookings-button" data-action="my-bookings" aria-label="My Bookings">
+          <i data-lucide="calendar-check-2"></i><span class="my-bookings-label">My Bookings</span><span class="booking-count-badge" id="booking-count-badge">0</span>
+        </button>
+        <span class="nav-divider"></span>
+        <button class="login-button" id="login-button" data-action="auth" data-mode="login">Login</button>
+        <button class="signup-button" id="signup-button" data-action="auth" data-mode="signup">Sign Up</button>
+        <button class="user-avatar hidden" id="user-avatar" data-action="account-menu" aria-label="Account menu"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="guest-view">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> STAY CLOSE TO WHAT MATTERS</span>
+          <h1>Kosher Vacation<br class="desktop-break"> Rentals <span>Worldwide</span></h1>
+          <p>Thoughtful stays, welcoming hosts, and the details that make you feel at home.</p>
+          <div class="trust-points">
+            <div><span class="trust-icon"><i data-lucide="map-pin"></i></span><span>Shul walk times<br>on listings</span></div>
+            <div><span class="trust-icon"><i data-lucide="messages-square"></i></span><span>Message hosts<br>before you book</span></div>
+            <div><span class="trust-icon"><i data-lucide="shield-check"></i></span><span>Secure<br>payments</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-art-image"></div>
+          <div class="hero-stamp"><span>SHABBAT<br>READY</span><i data-lucide="sparkles"></i></div>
+          <div class="hero-caption"><span class="caption-stars">★★★★★</span><span>Stays with a little more heart</span></div>
+        </div>
+      </section>
+
+      <section class="search-wrap" aria-label="Find a stay">
+        <form id="search-form" class="search-bar">
+          <label class="search-field location-field">
+            <span class="search-label"><i data-lucide="map-pin"></i> Where</span>
+            <input id="search-location" type="search" placeholder="City, shul name, or address" autocomplete="off">
+          </label>
+          <label class="search-field date-field">
+            <span class="search-label"><i data-lucide="calendar-days"></i> Check-in</span>
+            <input id="search-checkin" type="date">
+          </label>
+          <label class="search-field date-field">
+            <span class="search-label"><i data-lucide="calendar-days"></i> Check-out</span>
+            <input id="search-checkout" type="date">
+          </label>
+          <div class="search-field guest-field">
+            <button type="button" id="guest-trigger" class="guest-trigger" aria-expanded="false">
+              <span class="search-label"><i data-lucide="users-round"></i> Guests</span>
+              <span id="guest-summary">2 guests</span>
+            </button>
+            <div id="guest-popover" class="guest-popover hidden">
+              <div class="guest-row"><div><strong>Adults</strong><small>Ages 13 or above</small></div><div class="stepper"><button type="button" data-guest="adults" data-delta="-1" aria-label="Remove adult">−</button><span id="adult-count">2</span><button type="button" data-guest="adults" data-delta="1" aria-label="Add adult">+</button></div></div>
+              <div class="guest-row"><div><strong>Children</strong><small>Ages 0–12</small></div><div class="stepper"><button type="button" data-guest="children" data-delta="-1" aria-label="Remove child">−</button><span id="child-count">0</span><button type="button" data-guest="children" data-delta="1" aria-label="Add child">+</button></div></div>
+              <button type="button" class="popover-done" data-action="close-guests">Done</button>
+            </div>
+          </div>
+          <button class="search-submit" type="submit"><i data-lucide="search"></i><span>Search</span></button>
+        </form>
+        <div class="filter-row">
+          <div class="filter-chips" id="quick-filters">
+            <button class="filter-chip" data-filter="strict"><i data-lucide="utensils"></i> Strict kosher kitchen</button>
+            <button class="filter-chip" data-filter="shul"><i data-lucide="footprints"></i> Under 5 min to shul</button>
+            <button class="filter-chip" data-filter="shabbat"><i data-lucide="sun"></i> Shabbat-friendly</button>
+            <button class="filter-chip" data-filter="pool"><i data-lucide="waves"></i> Private pool</button>
+          </div>
+          <button class="all-filters" data-action="open-filters"><i data-lucide="sliders-horizontal"></i> All filters</button>
+        </div>
+      </section>
+
+      <section class="listings-section">
+        <div class="section-heading">
+          <div><span class="eyebrow muted-eyebrow">HANDPICKED FOR YOU</span><h2>Recommended stays</h2><p id="results-count"></p></div>
+          <button class="sort-button" data-action="sort"><i data-lucide="arrow-down-wide-narrow"></i> <span id="sort-label">Recommended</span></button>
+        </div>
+        <div class="listing-grid" id="listing-grid"></div>
+        <div id="empty-results" class="empty-state hidden"><span class="empty-icon"><i data-lucide="search-x"></i></span><h3>No stays match just yet</h3><p>Try another location or adjust your filters to find your perfect stay.</p><button class="outline-button" data-action="clear-filters">Clear all filters</button></div>
+      </section>
+      <section class="bottom-banner"><div><span class="eyebrow">A WARM WELCOME AWAITS</span><h2>Find your home away from home.</h2></div><button class="light-button" data-action="scroll-listings">Explore stays <i data-lucide="arrow-right"></i></button></section>
+    </div>
+
+    <section id="host-view" class="host-dashboard hidden">
+      <div class="dashboard-heading"><div><span class="eyebrow muted-eyebrow">YOUR HOST SPACE</span><h1>Hosting dashboard</h1><p>Welcome to your ShalomStay hosting hub.</p></div><button class="primary-button" data-action="add-listing"><i data-lucide="plus"></i> Add a listing</button></div>
+      <div class="kpi-grid" id="host-kpis"></div>
+      <div class="dashboard-columns">
+        <section class="dashboard-panel"><div class="panel-heading"><div><h2>Booking requests</h2><p>Keep track of your upcoming stays.</p></div><span class="panel-count" id="request-count">0</span></div><div id="booking-requests"></div></section>
+        <section class="dashboard-panel"><div class="panel-heading"><div><h2>Your listings</h2><p>Manage your homes and availability.</p></div></div><div id="host-listings"></div></section>
+      </div>
+    </section>
+
+    <section id="my-bookings-view" class="my-bookings-page hidden"></section>
+    <section id="booking-view" class="booking-page hidden"></section>
+  </main>
+
+  <footer class="site-footer"><a href="#" class="brand footer-brand" data-action="home"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18.5 20 5l16 13.5v16H4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 34V22h10v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="footer-brand-name">ShalomStay</span></a><span>Made for meaningful stays.</span><span>© <span id="year"></span> ShalomStay</span></footer>
+  <button class="help-button" data-action="help"><span class="help-bubble"><i data-lucide="message-circle"></i></span><span>Need help?</span></button>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
